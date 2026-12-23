@@ -451,6 +451,7 @@ setTimeout(() => {
 
     // Handle disconnection
     bot.on('end', (reason) => {
+      clearTimeout(connectionTimeout);
       const wasSpawned = botState.connected;
       console.log(`[Bot] Disconnected: ${reason || 'Unknown reason'}`);
       botState.connected = false;
@@ -487,10 +488,7 @@ setTimeout(() => {
 }
 
 function scheduleReconnect() {
-  if (reconnectTimeout) {
-    clearTimeout(reconnectTimeout);
-  }
-
+  // Leave a pending reconnect alone: cancelling it here would stall the bot
   if (isReconnecting) {
     return;
   }
